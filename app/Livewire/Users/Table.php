@@ -9,10 +9,14 @@ class Table extends Component
 {
     public $users;
 
+
     public function mount()
-    {
-        $this->users = User::get();
+    {   
+        $this->users = User::all();
+
     }
+
+    
 
     public function render()
     {

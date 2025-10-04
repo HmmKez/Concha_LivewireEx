@@ -1,24 +1,19 @@
 <div>
     <p class="text-blue-500 text-4xl">Users Table</p>
-
-    <div class="w-full p-8">
+    <table class="min-w-full divide-y divide-gray-200">
         <table class="table-auto w-full">
-            <thead>
+            <thead class="bg-gray-500 text-white">
                 <tr>
-                    <th class="border px-4 py-2">ID</th>
                     <th class="border px-4 py-2">Name</th>
                     <th class="border px-4 py-2">Email</th>
                     <th class="border px-4 py-2">Created At</th>
+                    
                 </tr>
-            </thead>
-            <tbody>
+            </thead>    
+            <tbody class="divide-y divide-gray-200">
+                
                 @foreach ($users as $user)
-                    <tr>
-                        <td class="border px-4 py-2">{{ $user->id }}</td>
-                        <td class="border px-4 py-2">{{ $user->name }}</td>
-                        <td class="border px-4 py-2">{{ $user->email }}</td>
-                        <td class="border px-4 py-2">{{ $user->created_at->format('Y-m-d') }}</td>
-                    </tr>
+                    <livewire:users.table-row :user="$user" :key="$user->id" />
                 @endforeach
             </tbody>
         </table>

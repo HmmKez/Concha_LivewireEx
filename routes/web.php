@@ -4,15 +4,20 @@ use App\Livewire\Settings\Appearance;
 use App\Livewire\Settings\Password;
 use App\Livewire\Settings\Profile;
 use Illuminate\Support\Facades\Route;
-use App\Livewire\Users\Table;
-
+use App\Livewire\Posts\Table as PostTable;
+use App\Livewire\Users\Table as UserTable;
 
 
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-Route::get('users', Table::class)->name('users.index');
+
+Route::get('post', PostTable::class)->name('posts.index');
+
+Route::get('users', UserTable::class)->name('users.index');
+
+
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
